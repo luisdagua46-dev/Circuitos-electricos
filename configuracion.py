@@ -18,7 +18,7 @@ AVISO_LEGAL = (
 FUENTE_TABLAS = (
     "Ampacidades: NEC/NFPA 70 Tabla 310.16 (<=3 conductores portadores, 30 C). "
     "Factores de temperatura: Tabla 310.15(B)(1). Agrupamiento: 310.15(C)(1). "
-    "Breakers normalizados: 240.6(A). Pendiente de verificar contra la NTC 2050 "
+    "Breakers normalizados: 240.6(A)."
     "vigente."
 )
 
