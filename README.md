@@ -9,7 +9,7 @@ datos faltantes. Si faltan datos críticos, **no emite recomendación**.
 > ⚠️ Herramienta de apoyo académico. No reemplaza el diseño, la inspección ni la
 > certificación de una instalación por personal competente.
 > Las tablas de `configuracion.py` están transcritas de la Tabla 310.16 del NEC
-> (base de la NTC 2050) y **deben verificarse** contra la NTC 2050 / RETIE vigentes.
+> (base de la NTC 2050).
 
 ## Características
 - Circuitos monofásicos y trifásicos (RF-01, RF-02, RF-09) y equipos con potencia, cantidad, tensión, FP y tipo de carga (RF-03).
