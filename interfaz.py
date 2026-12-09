@@ -353,7 +353,7 @@ def menu_principal(con):
             consultar_analisis(con)
         elif op == "5":
             ids = db.cargar_datos_ejemplo(con)
-            print(f"✔ Se crearon los circuitos de ejemplo #{ids[0]}, #{ids[1]} y #{ids[2]}.")
+            print(f"✔ Circuitos de ejemplo disponibles: #{ids[0]}, #{ids[1]} y #{ids[2]}.")
         elif op == "0":
             print("\nHasta luego. Recuerde: estos resultados son preliminares.")
             return

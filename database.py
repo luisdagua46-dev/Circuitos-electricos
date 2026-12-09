@@ -87,6 +87,15 @@ def crear_circuito(con, datos):
     return cur.lastrowid
 
 
+def actualizar_circuito(con, id_circuito, datos):
+    """Actualiza nombre, tensión, tipo y condiciones de instalación."""
+    campos = ["nombre", "tension", "tipo_alimentacion"] + CAMPOS_CONDICIONES
+    sets = ", ".join(f"{c} = ?" for c in campos)
+    with con:
+        con.execute(f"UPDATE circuito SET {sets} WHERE id_circuito = ?",
+                    [datos.get(c) for c in campos] + [id_circuito])
+
+
 def actualizar_condiciones(con, id_circuito, datos):
     sets = ", ".join(f"{c} = ?" for c in CAMPOS_CONDICIONES)
     with con:
@@ -211,8 +220,12 @@ def cargar_datos_ejemplo(con):
          [eq("Bomba de agua", 3000, 1, 208, None, "M"),
           eq("Iluminación", 400, 1, 208, None, "C")]),
     ]
+    existentes = {c["nombre"]: c["id_circuito"] for c in listar_circuitos(con)}
     ids = []
     for circuito, equipos in ejemplos:
+        if circuito["nombre"] in existentes:      # no duplicar ejemplos
+            ids.append(existentes[circuito["nombre"]])
+            continue
         id_c = crear_circuito(con, circuito)
         for e in equipos:
             agregar_equipo(con, id_c, e)

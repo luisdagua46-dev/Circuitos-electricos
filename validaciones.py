@@ -51,7 +51,7 @@ def validar_equipo(e):
     if not isinstance(p, (int, float)) or p <= 0:
         errores.append(f"{nombre}: la potencia debe ser mayor que 0 W.")
     n = e.get("cantidad")
-    if not isinstance(n, int) or n < 1:
+    if not isinstance(n, int) or isinstance(n, bool) or n < 1:
         errores.append(f"{nombre}: la cantidad debe ser un entero >= 1.")
     t = e.get("tension")
     if not isinstance(t, (int, float)) or t <= 0:
